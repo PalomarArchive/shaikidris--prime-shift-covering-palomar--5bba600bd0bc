@@ -1,6 +1,6 @@
 module
 public import PrimeShifts.PrimorialRatio
-public import PrimeNumberTheoremAnd.IEANTN.Mertens
+public import ShiftPNT.IEANTN.Mertens
 @[expose] public section
 open Finset Nat Real PrimeShifts Filter Asymptotics
 

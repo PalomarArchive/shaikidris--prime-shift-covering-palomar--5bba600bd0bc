@@ -4,22 +4,23 @@ project:
     The minimum number of shifts of size at most D covering a fixed proportion
     of primes in (X,X+X^\theta] is of order log X / log log(D / log X)
   description: >-
-    Under the explicit short-interval prime-supply hypothesis, for
-    1/2 < theta <= 1, 0 < c < 1, and shift radius D(X) <= X^theta with
-    D(X) / log X tending to infinity, the minimum cardinality of a finite set
-    of nonzero signed integer shifts |h| <= D(X) sending at least c |P| primes
-    p in I = (X, X + X^theta] to primes p + h has exact order
-    log X / log(log(D(X) / log X)). The lower bound holds even when external
-    prime targets p + h are allowed, via Mathlib's Selberg lambda-squared sieve
-    and Holder moment bounds on the singular-series factor F(|h|). The upper
-    bound constructs shifts with prime targets inside I via primorial residue
-    binning and a finite greedy covering argument. On short intervals
-    (X, X + X^theta] the theorem assumes the explicit block prime-supply bound
-    |P| >= c_0 X^theta / log X; on the dyadic interval (X, 2X] (theta = 1) that
-    supply is discharged unconditionally from the prime number theorem. A third
-    declaration proves the explicit in-block upper-bound coefficient
-    exp(-gamma)c/(lambda(1-c)) under the quantitative lambda prime-supply
-    hypothesis, with an arbitrary positive error in the coefficient.
+    Cumulative v2 formalization for PALOMAR-2026-12-03-000119 preserving the
+    three registered v1 Theorem 1 declarations verbatim and adding all four
+    numbered main theorems (Theorems 1-4) of the strengthened manuscript.
+    Theorem 1 (theorem_1_fixed_fraction_and_several_partner_covers) proves the
+    exact covering order log X / log log(D / log X), sharp signed and positive
+    in-block coefficients, several-partner order t log X / log log(D / (t log X)),
+    small-radius vanishing, and sharp lower coefficients. Theorem 2
+    (theorem_2_complete_cover_grh) proves complete in-block covering of order
+    (exp(-gamma) + o(1)) (log X)^2 / log log X at radius R = X^(1/2 + o(1))
+    under the explicitly retained DirichletGRH hypothesis. Theorem 3
+    (theorem_3_adaptive_obstruction_and_density_one) establishes the adaptive
+    composite-target obstruction, bounded-radius miss floor, necessary and
+    sufficient density-one budget B(X) = omega(log X / log log(D / log X)),
+    and quantitative/greedy fixed-budget bounds on X^(3/4) blocks. Theorem 4
+    (theorem_4_common_list_poisson_partner_law) proves the uniform relative
+    Poisson partner-count law and total-variation convergence to Poisson(v)
+    for one common random primorial-multiple shift list.
   authors:
     - name: Idris Ali Shaik
       orcid: 0009-0009-9699-9712
@@ -39,10 +40,12 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Theorem 1, equation (1.1), of Zenodo version 1.0 (manuscript source commit
-      166b98a838bf548afd9bdbff566603af450bfd3c). Theorem 2 (complete
-      block coverage under Dirichlet GRH) and the unconditional complete-cover corollary for fixed theta > 17/30
-      are outside the selected Comparator surface.
+      Theorems 1-4 of the strengthened manuscript draft
+      (prime-siblings/DRAFT.md, SHA-256
+      68042c432246d9840d6dc3db41f45513b74f72f5bd827b0be03adc627abd271b,
+      repository commit bf95039326c73a143ce3eb99e8fa2c2115acdd8d; Zenodo v1.0
+      DOI 10.5281/zenodo.24682582), cumulatively extending registered v1
+      PALOMAR-2026-12-03-000119 (4e0c2dfa46c247ce74a5c246743335a2a0995da9).
   - title: Prime difference champions
     authors: [S. Funkhouser, D. A. Goldston, D. Sengupta, J. Sengupta]
     type: paper
@@ -57,53 +60,92 @@ sources:
     location: Acta Arithmetica 86 (1998), 269-275
     relationship: background
     note: Background on covering a fixed proportion of integers by prime translates.
+related_formalizations:
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000119&version=1
+    relationship: supersedes
+    note: >-
+      Cumulative v2 extension preserving all three registered v1 declarations
+      (minShiftCover_shortInterval_order, minShiftCover_dyadic_order,
+      minShiftCover_sharp_fraction) and their five supporting definitions
+      verbatim while adding bundled Theorems 1-4.
+  - id: https://github.com/lsernau/grh-lean
+    relationship: builds-on
+    note: >-
+      Builds on the compact Lean 4 proof of the Riemann Hypothesis and Dirichlet
+      GRH (lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Apache-2.0;
+      Levent Alpoge's proof with Claude) via a pinned Lean v4.35.0 module-system
+      port (shaikidris/grh-compact-module@64fc79cabad3, 794 modules, preserving Statements.lean and Main.lean theorem types
+      verbatim and renaming one colliding internal definition nabla -> borelNabla
+      for compatibility with PrimeNumberTheoremAnd).
+  - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+    relationship: builds-on
+    note: >-
+      Pinned at 2c476fa6441c607096d93c8fc7ac0a227a655dae for prime-counting,
+      Mertens, contour-integration, and zeta-bound primitives.
 classification:
   arxiv: [math.NT]
   msc2020: ["11N05", "11B13", "11P32"]
 status:
   scope: >-
-    The three Theorem 1 declarations selected by comparator.json: the conditional
-    short-interval order theorem on (X, X + X^theta] under
-    ShortIntervalPrimeSupply theta, and the unconditional dyadic order theorem
-    on (X, 2X], and the explicit in-block partial-cover upper bound under the
-    quantitative prime-supply hypothesis.
+    Seven declarations selected by comparator.json: the three exact registered
+    v1 declarations (PrimeShifts.minShiftCover_shortInterval_order,
+    PrimeShifts.minShiftCover_dyadic_order,
+    PrimeShifts.minShiftCover_sharp_fraction) plus all four bundled main
+    theorems (PrimeShifts.theorem_1_fixed_fraction_and_several_partner_covers,
+    PrimeShifts.theorem_2_complete_cover_grh,
+    PrimeShifts.theorem_3_adaptive_obstruction_and_density_one,
+    PrimeShifts.theorem_4_common_list_poisson_partner_law).
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
       models: [Gemini]
       framework: Antigravity
-      tool_setup: Local Lean 4 formalization and proof development.
+      tool_setup: >-
+        Local Lean 4 formalization, module-system porting of the shared GRH
+        dependency, strict-cone v2 assembly, axiom audits, and Comparator replay.
     - method: agent
       models: [GPT-6]
       framework: Codex
-      tool_setup: Local Lean development, extraction, builds, and axiom audits.
+      tool_setup: >-
+        Local Lean 4 proof development for the strengthened Theorems 1-4,
+        extraction, builds, and kernel replay tooling.
   notes: >-
-    At extraction the authoritative substantive source was the local
-    prime-siblings-palomar research repository at
-    cef4e1956c0148696f8deb06e61a4174054a40de. This repository contains the
-    adapted proof, rather than being a thin wrapper.
-    AI-assisted Lean 4 formalization; the author takes responsibility for
-    the formalization and metadata. Challenge contains three
-    deliberate theorem holes; the selected stable Lean solution uses PNT+ and
-    relies only on Lean's three standard axioms (propext, Classical.choice,
-    Quot.sound).
+    This repository (shaikidris/prime-shift-covering-palomar) is the
+    authoritative substantive Lean 4 source for cumulative v2, rather than a
+    thin wrapper. AI-assisted Lean 4 formalization; the author takes
+    responsibility for the formalization and metadata. Challenge contains seven
+    deliberate theorem holes and imports Mathlib only; Solution imports
+    PrimeNumberTheoremAnd and the module-ported GRH dependency (Apache-2.0,
+    originally authored by Levent Alpoge with Claude) and relies strictly on
+    Lean's three standard axioms (propext, Classical.choice, Quot.sound).
 review:
-  status: Hosted palomar-standard-v1 verification and Challenge render passed on the identical Lean sources (4e0c2df, GitHub Actions run 46592373481); independent human review pending.
+  status: Local macOS 4-kernel Comparator verification passed (Lean default, con-ron, leanchecker-paranoid, NanoDa) plus direct registered-v1 Comparator compatibility check; hosted Linux palomar-standard-v1 CI and independent human review pending.
   notes: >-
-    Strict-cone extraction of the selected Theorem 1 proofs. Mechanical
-    verification (Lean, NanoDa, Con-Ron), Verso Challenge rendering, and an
-    independent agent statement-fidelity check passed with no discrepancies;
-    independent human review remains pending.
+    Strict 1,419-file cumulative v2 proof cone linked against grh-compact-module@64fc79cabad3.
+    Local Lean v4.35.0 verification passed with zero sorry, standard axioms only
+    ([propext, Classical.choice, Quot.sound]), zero source_requirements issues,
+    and 4-kernel replay on the 5,083.7 MiB Solution export (SHA-256 46851669...):
+    lake comparator on v2 Challenge (26m00s, 6.94 GiB RSS), lake comparator directly
+    against registered v1 4e0c2df Challenge (25m41s, 7.10 GiB RSS), con-ron --verified
+    --jobs=1 (212,976 declarations accepted in 5m10s, 7.05 GiB RSS), leanchecker-paranoid
+    (27m54s, 7.65 GiB RSS), and advisory nanoda_bin (8m31s, 7.30 GiB RSS); overall peak
+    RSS 9.00 GiB. Hosted Linux palomar-standard-v1 CI and independent human review
+    remain pending.
   reviewers: []
 fidelity:
   divergences: >-
-    Instead of Gorodetsky's fundamental-lemma variance paper, the shifted
-    prime-pair upper bound in the proof of the lower bound is proved directly
-    from Mathlib's Selberg lambda-squared upper-bound sieve. Short-interval
-    prime-supply inputs below theta = 1 (Baker-Harman-Pintz and Li) are
-    represented explicitly via ShortIntervalPrimeSupply theta, while the
-    dyadic case theta = 1 on (X, 2X] is proved unconditionally. Theorem 2 is
-    not selected in this entry.
+    The three registered v1 declarations remain unchanged (keeping the explicit
+    ShortIntervalPrimeSupply hypothesis on minShiftCover_shortInterval_order
+    and proving the dyadic case unconditionally via PNT+). For the newly added
+    Theorems 1, 3, and 4, analytic prime-supply and Bombieri-Vinogradov/short-
+    interval progression inputs are discharged via the linked Lean 4 proof of
+    RH and Dirichlet GRH (Main.riemannHypothesis and Main.LFunction_eq_zero_re
+    from the module-ported grh-compact dependency), yielding the unconditional
+    manuscript statements throughout 1/2 < theta <= 1 and 7/12 < theta <= 1.
+    Theorem 2 (theorem_2_complete_cover_grh) explicitly retains the DirichletGRH
+    hypothesis verbatim, matching the manuscript. Secondary corollaries
+    (second-order nested primorials, Appendix C representation-weighted
+    matching transition) are outside the seven-declaration Comparator surface.

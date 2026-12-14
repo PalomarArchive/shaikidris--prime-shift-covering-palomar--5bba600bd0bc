@@ -1,6 +1,6 @@
 module
 public import PrimeShifts.ConditionalLowerBound
-public import PrimeNumberTheoremAnd.IEANTN.Mertens
+public import ShiftPNT.IEANTN.Mertens
 @[expose] public section
 open Filter Finset PrimeShifts
 

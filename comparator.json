@@ -4,8 +4,16 @@
   "theorem_names": [
     "PrimeShifts.minShiftCover_shortInterval_order",
     "PrimeShifts.minShiftCover_dyadic_order",
-    "PrimeShifts.minShiftCover_sharp_fraction"
+    "PrimeShifts.minShiftCover_sharp_fraction",
+    "PrimeShifts.theorem_1_fixed_fraction_and_several_partner_covers",
+    "PrimeShifts.theorem_2_complete_cover_grh",
+    "PrimeShifts.theorem_3_adaptive_obstruction_and_density_one",
+    "PrimeShifts.theorem_4_common_list_poisson_partner_law"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
