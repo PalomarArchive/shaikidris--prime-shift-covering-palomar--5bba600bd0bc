@@ -15,17 +15,17 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Analysis.Complex.Basic
 
 /-!
-# Covering primes in prescribed blocks by shifts: fixed fractions, complete covers, density-one budgets, and random-list Poisson laws
+# Covering primes in prescribed blocks by shifts
 
-Cumulative v2 Challenge for `PALOMAR-2026-12-03-000119` formalizing Theorems 1–4 of
-Idris Ali Shaik, *The minimum number of shifts of size at most `D` covering a fixed proportion
-of primes in `(X, X + X^θ]` is of order `log X / log log(D / log X)`*:
+For each real start `X`, choose a common finite set of nonzero integer shifts
+of magnitude at most `D(X)`. A shift covers a source prime `p` in
+`(X, X + X^θ]` if `p + h` is prime. An in-block cover also requires the target
+to lie in that interval. Several-partner covers count distinct targets per source.
 
-- Preserves the three exact registered v1 declarations (`minShiftCover_shortInterval_order`,
-  `minShiftCover_dyadic_order`, `minShiftCover_sharp_fraction`).
-- Adds the four bundled main theorems (`theorem_1_fixed_fraction_and_several_partner_covers`,
-  `theorem_2_complete_cover_grh`, `theorem_3_adaptive_obstruction_and_density_one`, and
-  `theorem_4_common_list_poisson_partner_law`).
+The declarations below give fixed-fraction, complete and density-one covering
+results, followed by a Poisson law for the number of partners under one random
+list. The first three declarations also appear in `PALOMAR-2026-12-03-000119` v1.
+Write `L = log X`, `A = log L`, and let `γ` denote the Euler–Mascheroni constant.
 -/
 
 @[expose] public section
@@ -121,8 +121,13 @@ noncomputable def commonListTVFailure (P s : Finset ℕ) (K : ℕ) (v z : ℝ) :
   (((s.powersetCard K).filter fun H => z < partnerTotalVariation P H v).card : ℝ) / (s.powersetCard K).card
 noncomputable abbrev partnerTVFailure := commonListTVFailure
 
-/-- **Registered v1 interface (Theorem 1, short-interval order under `ShortIntervalPrimeSupply`).**
-Preserved verbatim for compatibility with `PALOMAR-2026-12-03-000119` v1. -/
+/-- **Fixed-fraction order under a short-interval prime-supply hypothesis.** Fix
+`1/2 < θ ≤ 1` and `0 < c < 1`. Assume `ShortIntervalPrimeSupply θ`, so the
+block has at least `c₀ X^θ / L` primes eventually for some `c₀ > 0`. If
+`D(X) ≤ X^θ` eventually and `D(X) / L → ∞`, the minimum number of shifts
+covering at least fraction `c` has order `L / log log(D(X) / L)` for all
+sufficiently large `X`. The lower bound allows external prime targets and the
+upper bound uses in-block targets. The order constants are uniform over `D`. -/
 theorem minShiftCover_shortInterval_order
     (θ c : ℝ) (hθ₁ : 1 / 2 < θ) (hθ₂ : θ ≤ 1) (hc₀ : 0 < c) (hc₁ : c < 1)
     (hP : ShortIntervalPrimeSupply θ) :
@@ -139,8 +144,12 @@ theorem minShiftCover_shortInterval_order
           (∃ H : Finset ℤ, AdmissibleShifts (D X) H ∧
             c * (P.card : ℝ) ≤ ((coveredPrimesInBlock X (X ^ θ) H).card : ℝ) ∧ (H.card : ℝ) ≤ C₂ * scale) := by sorry
 
-/-- **Registered v1 interface (Theorem 1, unconditional dyadic order).**
-Preserved verbatim for compatibility with `PALOMAR-2026-12-03-000119` v1. -/
+/-- **Unconditional dyadic fixed-fraction order.** Fix `0 < c < 1`. On `(X, 2X]`,
+the prime number theorem supplies the prime count. If `D(X) ≤ X` eventually
+and `D(X) / L → ∞`, the minimum number of shifts covering at least fraction
+`c` has order `L / log log(D(X) / L)` for all sufficiently large `X`. The
+lower bound allows external prime targets and the upper bound uses in-block
+targets. The order constants depend only on `c`. -/
 theorem minShiftCover_dyadic_order
     (c : ℝ) (hc₀ : 0 < c) (hc₁ : c < 1) :
     ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ C₁ ≤ C₂ ∧
@@ -156,8 +165,13 @@ theorem minShiftCover_dyadic_order
           (∃ H : Finset ℤ, AdmissibleShifts (D X) H ∧
             c * (P.card : ℝ) ≤ ((coveredPrimesInBlock X X H).card : ℝ) ∧ (H.card : ℝ) ≤ C₂ * scale) := by sorry
 
-/-- **Registered v1 interface (Theorem 1, explicit partial-cover upper bound).**
-Preserved verbatim for compatibility with `PALOMAR-2026-12-03-000119` v1. -/
+/-- **Explicit in-block partial-cover upper bound.** Fix `0 < θ ≤ 1`, `0 ≤ c < 1`
+and `λ > 0`. Assume that for every `0 < λ₀ < λ` the block contains at least
+`λ₀ X^θ / L` primes for all sufficiently large `X`. If `D(X) ≤ X^θ`
+eventually and `D(X) / L → ∞`, then for every fixed `η > 0` there is, on each
+sufficiently large block, an admissible shift set covering at least fraction
+`c` with in-block targets and at most
+`(exp(-γ) c / (λ(1 - c)) + η) L / log log(D(X) / L)` shifts. -/
 theorem minShiftCover_sharp_fraction
     (θ c lam η : ℝ) (D : ℝ → ℝ)
     (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hc0 : 0 ≤ c) (hc1 : c < 1) (hlam : 0 < lam) (hη : 0 < η)
@@ -171,13 +185,28 @@ theorem minShiftCover_sharp_fraction
         (Real.exp (-Real.eulerMascheroniConstant) * c / (lam * (1 - c)) + η) *
           Real.log X / Real.log (Real.log (D X / Real.log X)) := by sorry
 
-/-- **Theorem 1 (Fixed-fraction and several-partner shift covers on prescribed short blocks).**
-Unconditionally for every `1/2 < θ ≤ 1` and `0 < c < 1`:
-- Exact covering order `log X / log log(D / log X)` (1.1), signed `e^(-γ) Φ(c)` and positive
-  `e^(-γ) c / (1 - c)` in-block upper coefficients.
-- Several-partner corollary (1.2): exact order `t log X / log log(D / (t log X))` for varying
-  `t(X) ≥ 1`, vanishing fraction when `D / (t log X) → 0`, and sharp lower coefficients
-  `(θ - 1/2) c / (2 e^γ)` (`1/2 < θ ≤ 1`) and `s_θ c / (2 e^γ)` (`7/12 < θ ≤ 1`). -/
+/-- **Theorem 1. Fixed-fraction and several-partner covers.** Fix `1/2 < θ ≤ 1`
+and `0 < c < 1`. If `D(X) ≤ X^θ` eventually and `D(X) / L → ∞`, the minimum
+shift count for fraction `c` has order `L / log log(D(X) / L)`. The lower
+bound allows external targets and the upper bound uses in-block targets. In
+this radius regime the explicit in-block upper coefficients are
+`exp(-γ) Φ(c)` for signed shifts and `exp(-γ) c / (1 - c)` for positive shifts,
+in each case plus any fixed `η > 0`. Here `Φ(c) = -log(1 - c)` up to
+`c = 1 - exp(-1)` and `Φ(c) = exp(-1) / (1 - c)` above that threshold. The
+positive bound also allows `c = 0`.
+
+If `D(X) ≤ X^θ` and `t(X) ≥ 1` eventually and `D(X) / (t(X) L) → ∞`,
+requiring at least `t(X)` distinct targets per covered source gives order
+`t(X) L / log log(D(X) / (t(X) L))`, with the same target conventions. Both
+order estimates have constants depending only on `θ` and `c`. In the
+several-partner regime, every positive coefficient strictly below
+`(θ - 1/2)c / (2 exp(γ))` gives an eventual lower bound. For `7/12 < θ ≤ 1`,
+the theorem also gives the bound with `s_θ c / (2 exp(γ))` as threshold,
+where `s_θ = θ - 1/2` for `θ > 3/5` and `s_θ = θ - 11/20` otherwise.
+These lower-coefficient bounds apply to any `c > 0`. If `D(X) ≥ 0` and
+`t(X) ≥ 1` eventually and `D(X) / (t(X) L) → 0`, the fraction with `t(X)`
+partners tends to zero even using every admissible shift and allowing external
+targets. -/
 theorem theorem_1_fixed_fraction_and_several_partner_covers :
     (∀ θ c : ℝ, 1 / 2 < θ → θ ≤ 1 → 0 < c → c < 1 →
       ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ C₁ ≤ C₂ ∧ ∀ D : ℝ → ℝ,
@@ -225,12 +254,18 @@ theorem theorem_1_fixed_fraction_and_several_partner_covers :
         c * ((primesInBlock X (X ^ θ)).card : ℝ) ≤ (externalSeveralPartnerSources X (X ^ θ) H (t X)).card →
         b * (((t X : ℝ) * log X) / log (log (D X / ((t X : ℝ) * log X)))) ≤ (H.card : ℝ)) := by sorry
 
-/-- **Theorem 2 (Covering every prime in a prescribed short block under Dirichlet GRH).**
-Retains the manuscript's explicit `DirichletGRH` premise: existence and radius bounds for
-`R = ⌈√X (log X)²⌉ W = X^(1/2+o(1))`, uniform progression estimate, Part (a) complete
-in-block prime cover on `(X, X + X^θ]` (`1/2 < θ ≤ 1`), and Part (b) uniform complete cover
-sending every integer `n ∈ (X, X + Y]` coprime to `W` to an in-block prime (`R ≤ Y ≤ X`),
-each of cardinality at most `(e^(-γ) + η) (log X)² / log log X` (equation (2.1)). -/
+/-- **Theorem 2. Complete in-block covers under Dirichlet GRH.** Let `W` be the
+largest primorial at most `exp(L / A)` and set `R = ⌈√X L²⌉ W`. The statement
+includes existence of `W`, radius bounds giving `R = X^(1/2 + o(1))`, and a
+uniform prime-count estimate in reduced classes modulo `W`.
+
+For every fixed `1/2 < θ ≤ 1` and `η > 0`, all sufficiently large blocks
+`(X, X + X^θ]` admit a complete in-block cover by at most
+`(exp(-γ) + η) L² / A` shifts of magnitude at most `R`. For each fixed
+`η > 0`, all sufficiently large `X` and every `R ≤ Y ≤ X` also admit a
+cover of `(X, X + Y]` with the same upper bound and radius. This cover sends
+every integer in the block coprime to `W` to an in-block prime and covers all
+block primes. -/
 theorem theorem_2_complete_cover_grh (hg : DirichletGRH) :
     (∀ X : ℝ, 1 < log X → ∃ w : ℕ, LargestCoverPrimorial X w) ∧
     (∀ (X : ℝ) (w : ℕ), 2 < X → 1 < log X → LargestCoverPrimorial X w →
@@ -251,12 +286,35 @@ theorem theorem_2_complete_cover_grh (hg : DirichletGRH) :
             (∀ n ∈ Ioc ⌊X⌋₊ ⌊X + Y⌋₊, n.Coprime w → ∃ h ∈ H, ∃ q ∈ primesInBlock X Y, (n : ℤ) + h = q) ∧
             coveredPrimesInBlock X Y H = primesInBlock X Y) := by sorry
 
-/-- **Theorem 3 (Adaptive obstruction, necessary and sufficient density-one budget, and quantitative three-quarter bounds).**
-For `7/12 < θ ≤ 1`: adaptive composite-target lower bound (3.1), bounded-radius obstruction,
-and the exact `D / log X → ∞ ∧ B log log(D / log X) / log X → ∞` density-one equivalence for
-both signed external and positive in-block lists. On `(X, X + X^(3/4)]`: quantitative budget
-(3.2) for `37/100 < β < 3/4`, explicit `β = 0.3701` / `v = log log X` bound, greedy
-fixed-budget bound `exp(-e^γ C) + ε` and existence, and sharp `1 - 8 e^γ C - ε` lower bound. -/
+/-- **Theorem 3. Adaptive obstruction and density-one coverage.** For fixed
+`7/12 < θ ≤ 1`, write `g = log log(D(X) / L)`. If `D(X) ≤ X` eventually and
+`D(X) / L → ∞`, then for each fixed `C ≥ 0`, every admissible signed list of
+at most `⌊C L / g⌋` shifts eventually leaves a positive fraction of sources
+with all shifted values composite. The fraction has a lower bound depending
+only on `θ` and `C`, even for a list chosen after inspecting the block. For
+any fixed `M > 0`, a radius `1 ≤ D ≤ ML` leaves a positive missed fraction
+even using all shifts and allowing external targets.
+
+Assume `1 ≤ D(X) ≤ X` eventually. The existence of lists of size at most
+`B(X)` with missed fraction tending to zero is equivalent to the conjunction
+`D(X) / L → ∞` and `B(X) / (L / g) → ∞`. This holds both for signed shifts
+allowing external targets and for positive shifts requiring in-block targets.
+
+On `(X, X + X^(3/4)]`, fix `37/100 < β < 3/4`. If `v(X) → ∞` and eventually
+`v(X) ≤ λβ (L / A)^(1/3)` for the theorem's positive β-dependent constant,
+then for every fixed `η > 0` there is eventually an in-block cover by positive
+shifts up to `⌊X^β⌋` with size at most `(exp(-γ) + η) L v(X) / log(L / v(X))`
+and missed fraction at most `exp(-v(X))`. At `β = 0.3701` the theorem also
+gives missed fraction at most `1 / L` using at most `(exp(-γ) + η)L` shifts.
+For fixed `C, ε > 0`, any greedy sequence starting from the empty set and
+maximizing new coverage at each step over the same positive shift range
+leaves missed fraction at most `exp(-exp(γ) C) + ε` after `⌊C L / A⌋` steps.
+Such a sequence exists and its final set has at most that many shifts.
+
+For `0 < β ≤ 1`, `D = ⌊X^β⌋` and fixed `C, ε > 0`, the theorem gives an
+explicit lower bound `1 - 8 exp(γ) C - ε` on the fraction whose shifted
+targets are all composite for every admissible signed list of size at most
+`⌊C L / log log(D / L)⌋`. -/
 theorem theorem_3_adaptive_obstruction_and_density_one :
     (∀ θ C : ℝ, 7 / 12 < θ → θ ≤ 1 → 0 ≤ C →
       ∃ δ : ℝ, 0 < δ ∧ ∀ D : ℝ → ℝ,
@@ -306,11 +364,26 @@ theorem theorem_3_adaptive_obstruction_and_density_one :
         ∀ H : Finset ℤ, AdmissibleShifts D H → H.card ≤ ⌊C * log X / G⌋₊ →
           1 - 8 * exp eulerMascheroniConstant * C - ε ≤ ((compositeTargetSources (primesInBlock X Y) H).card : ℝ) / (primesInBlock X Y).card) := by sorry
 
-/-- **Theorem 4 (Uniform relative Poisson partner-count law and total-variation convergence for one common random list).**
-On `Y = X^(3/4)` with `37/100 < β < 3/4` and `C ≥ 1`: uniform relative convergence in
-probability across `0 ≤ j ≤ C v` for `1 ≤ v ≤ λ_{β,C} (L / A)^(1/3)` (equation (3.3)),
-sample-size normalizer limits (including `v = log log X` and `v = e^γ`), and total-variation
-convergence to `Poisson(v)` for both bounded and diverging intensities. -/
+/-- **Theorem 4. Partner counts for one random list.** On `(X, X + X^(3/4)]`
+fix `37/100 < β < 3/4`. For intensity `v = v(X)` use the largest primorial
+`w` at most `exp(L / (A²(1 + v)))` and draw a uniform `K`-element subset of
+the positive multiples of `w` up to `⌊X^β⌋`, with `K = ⌈v L φ(w) / w⌉`.
+Every source prime uses this same list. Its count is the number of shifts in
+the list taking it to a prime in the block.
+
+For each fixed `C ≥ 1`, if eventually `1 ≤ v(X) ≤ λβC (L / A)^(1/3)` for
+the theorem's positive constant depending on `β, C`, the maximum relative
+error of the empirical frequencies against `Poisson(v(X))` over integers
+`0 ≤ j ≤ C v(X)` tends to zero in probability over the common list. In this
+regime the sampling family and the block's prime set are eventually nonempty,
+and `K log(L / v(X)) / (L v(X)) → exp(-γ)`.
+
+The total-variation distance to `Poisson(v(X))` tends to zero in probability
+over the common list if eventually `1 ≤ v(X) ≤ M` for a fixed `M`, or if
+`v(X) → ∞` and eventually `v(X) ≤ λβ (L / A)^(1/3)` for a positive
+β-dependent constant. The theorem also gives `K / L → exp(-γ)` at `v = A`
+and `K A / L → exp(-γ) v` at each constant `v ≥ 1`, giving limit `1` at
+`v = exp(γ)`. -/
 theorem theorem_4_common_list_poisson_partner_law :
     (∀ β C : ℝ, 37 / 100 < β → β < 3 / 4 → 1 ≤ C →
       ∃ scale : ℝ, 0 < scale ∧ ∀ v : ℝ → ℝ,

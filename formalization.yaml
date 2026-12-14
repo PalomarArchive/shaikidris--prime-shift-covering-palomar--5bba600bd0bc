@@ -4,23 +4,69 @@ project:
     The minimum number of shifts of size at most D covering a fixed proportion
     of primes in (X,X+X^\theta] is of order log X / log log(D / log X)
   description: >-
-    Cumulative v2 formalization for PALOMAR-2026-12-03-000119 preserving the
-    three registered v1 Theorem 1 declarations verbatim and adding all four
-    numbered main theorems (Theorems 1-4) of the strengthened manuscript.
-    Theorem 1 (theorem_1_fixed_fraction_and_several_partner_covers) proves the
-    exact covering order log X / log log(D / log X), sharp signed and positive
-    in-block coefficients, several-partner order t log X / log log(D / (t log X)),
-    small-radius vanishing, and sharp lower coefficients. Theorem 2
-    (theorem_2_complete_cover_grh) proves complete in-block covering of order
-    (exp(-gamma) + o(1)) (log X)^2 / log log X at radius R = X^(1/2 + o(1))
-    under the explicitly retained DirichletGRH hypothesis. Theorem 3
-    (theorem_3_adaptive_obstruction_and_density_one) establishes the adaptive
-    composite-target obstruction, bounded-radius miss floor, necessary and
-    sufficient density-one budget B(X) = omega(log X / log log(D / log X)),
-    and quantitative/greedy fixed-budget bounds on X^(3/4) blocks. Theorem 4
-    (theorem_4_common_list_poisson_partner_law) proves the uniform relative
-    Poisson partner-count law and total-variation convergence to Poisson(v)
-    for one common random primorial-multiple shift list.
+    One finite set of nonzero integer shifts is chosen for the primes in
+    (X, X + X^theta]. Write L = log X, A = log L and g = log log(D(X)/L),
+    where D(X) is the maximum shift magnitude and gamma is the Euler–Mascheroni
+    constant. An in-block target is a prime in the same interval.
+
+    Theorem 1 gives fixed-fraction covering order L/g for 1/2 < theta <= 1
+    and 0 < c < 1 when D(X) <= X^theta eventually and D(X)/L tends to infinity.
+    The lower bound allows external targets and the upper bound uses in-block
+    targets. It gives explicit in-block upper coefficients exp(-gamma) Phi(c)
+    for signed shifts and exp(-gamma)c/(1-c) for positive shifts, each plus
+    arbitrarily small positive slack. For eventual D(X) <= X^theta and
+    t(X) >= 1 with D(X)/(t(X)L) tending to infinity, it gives several-partner
+    order t(X)L/log log(D(X)/(t(X)L)) and explicit lower coefficients. If
+    D(X) >= 0 and t(X) >= 1 eventually and D(X)/(t(X)L) tends to zero, the
+    fraction with t(X) partners tends to zero even with every admissible shift.
+    Three declarations from Palomar v1 give the fixed-fraction order under an
+    eventual lower prime-supply hypothesis, the unconditional dyadic order
+    (theta = 1), and an explicit in-block upper bound. The last assumes an
+    eventual lower prime count of lambda_0 X^theta/L for every 0 < lambda_0 <
+    lambda and gives upper coefficient exp(-gamma)c/(lambda(1-c)) plus any
+    fixed positive slack for covering fraction c under the same radius
+    conditions, allowing 0 < theta <= 1 and 0 <= c < 1.
+
+    Theorem 2 assumes Dirichlet GRH. For every fixed 1/2 < theta <= 1 and
+    eta > 0, a complete in-block cover exists for all sufficiently large X
+    with at most (exp(-gamma) + eta)L^2/A shifts at the constructed radius
+    R = X^(1/2+o(1)). The same budget and radius suffice to send every integer
+    coprime to the chosen primorial to an in-block prime for each block length
+    between R and X, while covering all primes of that block.
+
+    Theorem 3 applies for 7/12 < theta <= 1. If D(X) <= X eventually and
+    D(X)/L tends to infinity, any signed list of at most floor(C L/g) shifts
+    for fixed C >= 0 leaves a positive fraction whose shifted targets are all
+    composite, even for an adaptively chosen list. A radius 1 <= D <= M L
+    for fixed M leaves a positive missed fraction even with all signed shifts.
+    Under the eventual restriction 1 <= D(X) <= X, coverage tending to one
+    with budget B(X) is possible exactly when both D(X)/L and B(X)/(L/g)
+    tend to infinity. This holds for signed shifts allowing external prime
+    targets and for positive shifts with in-block targets.
+    On the three-quarter block, positive shifts up to floor(X^beta) for
+    37/100 < beta < 3/4 achieve miss fraction at most exp(-v(X)) with at most
+    (exp(-gamma) + eta)L v(X)/log(L/v(X)) shifts for each fixed eta > 0,
+    when v(X) tends to infinity and is eventually bounded by a positive
+    beta-dependent multiple of (L/A)^(1/3). At beta = 0.3701 the theorem
+    gives miss fraction at most 1/L with at most (exp(-gamma) + eta)L shifts.
+    For fixed C, epsilon > 0, the same positive shift range gives miss fraction
+    at most exp(-exp(gamma) C) + epsilon after floor(C L/A) greedy steps
+    maximizing new in-block coverage at each step. At positive power radii
+    D = floor(X^beta) with beta <= 1, the theorem gives the explicit lower
+    bound 1 - 8 exp(gamma) C - epsilon for the fraction with only composite
+    shifted targets under budget floor(C L/g).
+
+    Theorem 4 gives a uniform relative Poisson law for partner frequencies on
+    the three-quarter block for 37/100 < beta < 3/4. One common list is sampled
+    uniformly without replacement from positive multiples of a primorial up
+    to floor(X^beta). For fixed C >= 1 the maximum relative error for
+    integer counts from 0 through C v(X) tends to zero in probability over
+    the list when eventually 1 <= v(X) <= lambda_(beta,C) (L/A)^(1/3), with a
+    positive constant lambda_(beta,C). In this range the list size, normalized
+    by L v(X)/log(L/v(X)), tends to exp(-gamma). The total-variation distance
+    to Poisson(v(X)) tends to zero in probability over the common list if
+    eventually 1 <= v(X) <= M for a fixed M, or if v(X) tends to infinity and
+    is eventually bounded by a positive beta-dependent multiple of (L/A)^(1/3).
   authors:
     - name: Idris Ali Shaik
       orcid: 0009-0009-9699-9712
@@ -36,16 +82,26 @@ sources:
       - name: Idris Ali Shaik
         orcid: 0009-0009-9699-9712
     type: paper
-    id: https://doi.org/10.5281/zenodo.24682582
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Theorems 1-4 of the strengthened manuscript draft
-      (prime-siblings/DRAFT.md, SHA-256
-      68042c432246d9840d6dc3db41f45513b74f72f5bd827b0be03adc627abd271b,
-      repository commit bf95039326c73a143ce3eb99e8fa2c2115acdd8d; Zenodo v1.0
-      DOI 10.5281/zenodo.24682582), cumulatively extending registered v1
-      PALOMAR-2026-12-03-000119 (4e0c2dfa46c247ce74a5c246743335a2a0995da9).
+      Theorems 1–4 of the strengthened manuscript as represented by the four
+      bundled Lean declarations. The manuscript source revision is
+      bf95039326c73a143ce3eb99e8fa2c2115acdd8d, with SHA-256
+      68042c432246d9840d6dc3db41f45513b74f72f5bd827b0be03adc627abd271b.
+  - title: >-
+      The minimum number of shifts of size at most D covering a fixed
+      proportion of primes in (X,X+X^\theta] is of order log X/\log\log(D/\log X)
+    authors:
+      - name: Idris Ali Shaik
+        orcid: 0009-0009-9699-9712
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24746880
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Earlier deposited manuscript, cited for the fixed-fraction covering
+      result also represented by the three declarations of Palomar v1.
   - title: Prime difference champions
     authors: [S. Funkhouser, D. A. Goldston, D. Sengupta, J. Sengupta]
     type: paper
@@ -64,19 +120,16 @@ related_formalizations:
   - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000119&version=1
     relationship: supersedes
     note: >-
-      Cumulative v2 extension preserving all three registered v1 declarations
-      (minShiftCover_shortInterval_order, minShiftCover_dyadic_order,
-      minShiftCover_sharp_fraction) and their five supporting definitions
-      verbatim while adding bundled Theorems 1-4.
+      This cumulative formalization retains the three declarations of the
+      registered v1 source 4e0c2dfa46c247ce74a5c246743335a2a0995da9 and adds
+      four bundled theorem declarations.
   - id: https://github.com/lsernau/grh-lean
     relationship: builds-on
     note: >-
-      Builds on the compact Lean 4 proof of the Riemann Hypothesis and Dirichlet
-      GRH (lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Apache-2.0;
-      Levent Alpoge's proof with Claude) via a pinned Lean v4.35.0 module-system
-      port (shaikidris/grh-compact-module@64fc79cabad3, 794 modules, preserving Statements.lean and Main.lean theorem types
-      verbatim and renaming one colliding internal definition nabla -> borelNabla
-      for compatibility with PrimeNumberTheoremAnd).
+      The compact Lean proof of RH and Dirichlet GRH by Levent Alpöge with
+      Claude is pinned at 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache-2.0).
+      The Lean v4.35.0 module-system port shaikidris/grh-compact-module is
+      pinned at 64fc79cabad35b89e913a49e1a8de11bb5ed5766.
   - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
     relationship: builds-on
     note: >-
@@ -87,10 +140,10 @@ classification:
   msc2020: ["11N05", "11B13", "11P32"]
 status:
   scope: >-
-    Seven declarations selected by comparator.json: the three exact registered
-    v1 declarations (PrimeShifts.minShiftCover_shortInterval_order,
+    The selection in comparator.json consists of three declarations from the
+    registered v1 source (PrimeShifts.minShiftCover_shortInterval_order,
     PrimeShifts.minShiftCover_dyadic_order,
-    PrimeShifts.minShiftCover_sharp_fraction) plus all four bundled main
+    PrimeShifts.minShiftCover_sharp_fraction) and four bundled main
     theorems (PrimeShifts.theorem_1_fixed_fraction_and_several_partner_covers,
     PrimeShifts.theorem_2_complete_cover_grh,
     PrimeShifts.theorem_3_adaptive_obstruction_and_density_one,
@@ -113,39 +166,30 @@ automation:
         Local Lean 4 proof development for the strengthened Theorems 1-4,
         extraction, builds, and kernel replay tooling.
   notes: >-
-    This repository (shaikidris/prime-shift-covering-palomar) is the
-    authoritative substantive Lean 4 source for cumulative v2, rather than a
-    thin wrapper. AI-assisted Lean 4 formalization; the author takes
-    responsibility for the formalization and metadata. Challenge contains seven
-    deliberate theorem holes and imports Mathlib only; Solution imports
-    PrimeNumberTheoremAnd and the module-ported GRH dependency (Apache-2.0,
-    originally authored by Levent Alpoge with Claude) and relies strictly on
-    Lean's three standard axioms (propext, Classical.choice, Quot.sound).
+    AI-assisted Lean 4 formalization. The author takes responsibility for the
+    formalization and metadata. The authoritative substantive source is
+    shaikidris/prime-shift-covering-palomar at the selected submission commit.
+    The proof modules are unchanged from the cumulative implementation at
+    525b6cd41d2174b62a2285d8fb2c0d63f7346ee5. Challenge imports Mathlib and
+    contains seven deliberate theorem holes filled by the selected Solution proofs.
 review:
-  status: Local macOS 4-kernel Comparator verification passed (Lean default, con-ron, leanchecker-paranoid, NanoDa) plus direct registered-v1 Comparator compatibility check; hosted Linux palomar-standard-v1 CI and independent human review pending.
+  status: Local proof verification recorded in LOCAL_VERIFICATION.md.
   notes: >-
-    Strict 1,419-file cumulative v2 proof cone linked against grh-compact-module@64fc79cabad3.
-    Local Lean v4.35.0 verification passed with zero sorry, standard axioms only
-    ([propext, Classical.choice, Quot.sound]), zero source_requirements issues,
-    and 4-kernel replay on the 5,083.7 MiB Solution export (SHA-256 46851669...):
-    lake comparator on v2 Challenge (26m00s, 6.94 GiB RSS), lake comparator directly
-    against registered v1 4e0c2df Challenge (25m41s, 7.10 GiB RSS), con-ron --verified
-    --jobs=1 (212,976 declarations accepted in 5m10s, 7.05 GiB RSS), leanchecker-paranoid
-    (27m54s, 7.65 GiB RSS), and advisory nanoda_bin (8m31s, 7.30 GiB RSS); overall peak
-    RSS 9.00 GiB. Hosted Linux palomar-standard-v1 CI and independent human review
-    remain pending.
+    The local cumulative proof build passed Comparator for the seven selected
+    declarations and in a separate comparison with the three registered v1
+    declarations. Con-Ron, leanchecker-paranoid and advisory NanoDa replay
+    accepted the exported proof data.
   reviewers: []
 fidelity:
   divergences: >-
-    The three registered v1 declarations remain unchanged (keeping the explicit
-    ShortIntervalPrimeSupply hypothesis on minShiftCover_shortInterval_order
-    and proving the dyadic case unconditionally via PNT+). For the newly added
-    Theorems 1, 3, and 4, analytic prime-supply and Bombieri-Vinogradov/short-
-    interval progression inputs are discharged via the linked Lean 4 proof of
-    RH and Dirichlet GRH (Main.riemannHypothesis and Main.LFunction_eq_zero_re
-    from the module-ported grh-compact dependency), yielding the unconditional
-    manuscript statements throughout 1/2 < theta <= 1 and 7/12 < theta <= 1.
-    Theorem 2 (theorem_2_complete_cover_grh) explicitly retains the DirichletGRH
-    hypothesis verbatim, matching the manuscript. Secondary corollaries
-    (second-order nested primorials, Appendix C representation-weighted
-    matching transition) are outside the seven-declaration Comparator surface.
+    The registered v1 short-interval result retains ShortIntervalPrimeSupply
+    and the dyadic result obtains its supply from PNT+. The shifted prime-pair
+    estimate for the fixed-fraction lower bound is proved directly with
+    Mathlib's Selberg sieve. For strengthened Theorems 1, 3 and 4 the Lean
+    solution supplies the analytic inputs using riemannHypothesis and
+    LFunction_eq_zero_re from the Main module of the pinned GRH port. Theorem 2 keeps
+    the explicit DirichletGRH hypothesis. The formalized random-list law uses
+    the largest eligible primorial itself. The manuscript's analytic route
+    permits deleting one prime from that modulus. The selected surface covers
+    the seven declarations above, with the manuscript's secondary corollaries
+    on nested primorials and the Appendix C matching results outside its scope.
